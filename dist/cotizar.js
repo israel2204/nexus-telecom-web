@@ -2,11 +2,15 @@
 
 function formatearSolicitud(datos) {
   const valor = (campo) => datos.get(campo).trim();
+  const empresa = valor("empresa");
+  const telefono = valor("telefono");
   return [
     "Solicitud de cotización | Nexus Telecom Ingeniería",
     "",
     `Nombre: ${valor("nombre")}`,
     `Correo: ${valor("correo")}`,
+    ...(empresa ? [`Empresa: ${empresa}`] : []),
+    ...(telefono ? [`Teléfono: ${telefono}`] : []),
     `Servicio: ${valor("servicio")}`,
     `Ubicación: ${valor("ubicacion")}`,
     "",
@@ -19,6 +23,7 @@ function activarCotizador() {
   const formulario = document.querySelector("#formulario");
   const servicio = formulario.elements.namedItem("servicio");
   const detalles = formulario.elements.namedItem("detalles");
+  const ubicacion = formulario.elements.namedItem("ubicacion");
   const resultado = document.querySelector("#resultado");
   const solicitud = document.querySelector("#solicitud");
   const estado = document.querySelector("#estado");
@@ -38,6 +43,7 @@ function activarCotizador() {
     enlace.addEventListener("click", () => {
       servicio.value = enlace.dataset.servicio;
       invalidarVistaPrevia();
+      requestAnimationFrame(() => ubicacion.focus());
     });
   }
 
@@ -52,6 +58,11 @@ function activarCotizador() {
     solicitud.value = formatearSolicitud(new FormData(formulario));
     resultado.hidden = false;
     solicitud.focus();
+  });
+
+  document.querySelector("#editar").addEventListener("click", () => {
+    invalidarVistaPrevia();
+    detalles.focus();
   });
 
   document.querySelector("#copiar").addEventListener("click", async () => {

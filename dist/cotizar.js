@@ -44,9 +44,20 @@ function activarCotizador() {
     if (!siteKey) return;
     await new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-      script.onload = () => window.turnstile.ready(resolve);
-      script.onerror = () => reject(new Error("No se pudo cargar la comprobación de seguridad."));
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=nexusTurnstileLoaded";
+      function fallarCarga() {
+        clearTimeout(limite);
+        delete window.nexusTurnstileLoaded;
+        script.remove();
+        reject(new Error("No se pudo cargar la comprobación de seguridad."));
+      }
+      const limite = setTimeout(fallarCarga, 12000);
+      window.nexusTurnstileLoaded = () => {
+        clearTimeout(limite);
+        delete window.nexusTurnstileLoaded;
+        resolve();
+      };
+      script.onerror = fallarCarga;
       document.head.append(script);
     });
     widget = window.turnstile.render(proteccion, {

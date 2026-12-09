@@ -18,6 +18,7 @@
       </a>
       <nav aria-label="Navegación principal">
         <a href="#servicios">Servicios</a>
+        <a href="#proyecto">PH Nexus</a>
         <a class="button" href="#cotizar">Cotizar</a>
       </nav>
     </div>
@@ -56,14 +57,21 @@
       </div>
     </section>
 
+    <section id="proyecto" class="section wrap" aria-labelledby="titulo-proyecto">
+      <div class="section-intro">
+        <h2 id="titulo-proyecto">Proyecto PH Nexus</h2>
+        <p>Propuesta de infraestructura de telecomunicaciones para un edificio residencial de 60 apartamentos. El diseño integra cableado estructurado, fibra óptica, telefonía IP y videovigilancia.</p>
+      </div>
+    </section>
+
     <section id="cotizar" class="quote-section" aria-labelledby="titulo-cotizar">
       <div class="wrap quote-grid">
         <div class="quote-intro">
           <h2 id="titulo-cotizar">Cuéntanos qué necesitas instalar</h2>
           <p>Indica el servicio, la ubicación y el alcance del trabajo. Puedes incluir varias instalaciones en una solicitud.</p>
-          <p class="quote-note">Tu solicitud se prepara en este navegador. Puedes revisarla, copiarla o descargarla para compartirla.</p>
+          <p class="quote-note">Puedes revisar tus datos antes de enviarlos. Recibirás un número de referencia para la solicitud.</p>
         </div>
-        <form id="formulario" class="quote-form">
+        <form id="formulario" class="quote-form" method="post" action="/api/requests">
           <fieldset>
             <legend>Datos del proyecto</legend>
             <div class="fields">
@@ -84,20 +92,23 @@
               <label>Nombre completo<input name="nombre" autocomplete="name" maxlength="100" required pattern=".*\S.*"></label>
               <label>Correo electrónico<input type="email" name="correo" autocomplete="email" maxlength="180" required></label>
               <label>Empresa <span class="optional">(opcional)</span><input name="empresa" autocomplete="organization" maxlength="120"></label>
-              <label>Teléfono <span class="optional">(opcional)</span><input type="tel" name="telefono" autocomplete="tel" maxlength="40"></label>
+              <label>Teléfono <span class="optional">(opcional)</span><input type="tel" name="telefono" autocomplete="tel" maxlength="30"></label>
             </div>
           </fieldset>
+          <div hidden><label>Sitio web<input name="website" tabindex="-1" autocomplete="off"></label></div>
           <button class="button" type="submit">Revisar solicitud</button>
           <noscript>Activa JavaScript para preparar la solicitud.</noscript>
           <div id="resultado" class="quote-result" hidden>
-            <label for="solicitud">Solicitud lista para compartir</label>
+            <label for="solicitud">Copia de la solicitud</label>
             <textarea id="solicitud" rows="10" readonly></textarea>
+            <div id="turnstile"></div>
             <div class="result-actions">
-              <button type="button" id="copiar" class="button">Copiar solicitud</button>
+              <button type="button" id="enviar" class="button">Enviar solicitud</button>
+              <button type="button" id="copiar" class="button outline">Copiar solicitud</button>
               <button type="button" id="descargar" class="button outline">Descargar .txt</button>
               <button type="button" id="editar" class="edit-button">Editar datos</button>
             </div>
-            <p id="estado" role="status"></p>
+            <p id="estado" role="status" tabindex="-1"></p>
           </div>
         </form>
       </div>
@@ -105,7 +116,7 @@
   </main>
 
   <footer>
-    <div class="wrap footer-inner"><strong>Nexus Telecom Ingeniería, S.A.</strong><span>Infraestructura de telecomunicaciones en Panamá</span><a href="#inicio">Volver arriba</a></div>
+    <div class="wrap footer-inner"><strong>Nexus Telecom Ingeniería, S.A.</strong><span>Infraestructura de telecomunicaciones en Panamá</span><a href="#cotizar">Contacto</a><a href="#inicio">Volver arriba</a></div>
   </footer>
 </body>
 </html>

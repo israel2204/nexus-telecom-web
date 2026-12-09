@@ -1,0 +1,8 @@
+.dev.vars*
+.env*
+!.dev.vars.example
+.local/
+.wrangler/
+node_modules/
+test-results/
+playwright-report/
